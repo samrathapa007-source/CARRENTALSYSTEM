@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane prefHeight="840.0" prefWidth="1450.0" stylesheets="@styles.css" styleClass="app-shell"
+    xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1"
+    fx:controller="controller.CustomerDashboardController">
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="18.0" styleClass="app-header">
+            <Label styleClass="shell-title" text="Prime Drive Rentals - Customer Dashboard" />
+            <Label fx:id="customerNameLabel" styleClass="shell-subtitle" text="Customer" />
+            <Label fx:id="customerProfileLabel" styleClass="shell-subtitle" text="Profile" />
+            <Region HBox.hgrow="ALWAYS" />
+            <Button onAction="#handleCloseApplication" styleClass="window-close-button" text="Close" />
+        </HBox>
+    </top>
+    <left>
+        <VBox prefWidth="230.0" styleClass="sidebar">
+            <Label styleClass="sidebar-title" text="Customer Navigation" />
+            <Button maxWidth="1.7976931348623157E308" onAction="#showBrowseSection" styleClass="nav-button" text="Browse Cars" />
+            <Button maxWidth="1.7976931348623157E308" onAction="#showReserveSection" styleClass="nav-button" text="Reserve Car" />
+            <Button maxWidth="1.7976931348623157E308" onAction="#showMyReservationsSection" styleClass="nav-button" text="My Reservations" />
+            <Button maxWidth="1.7976931348623157E308" onAction="#showPaymentsSection" styleClass="nav-button" text="Payments" />
+            <Button maxWidth="1.7976931348623157E308" onAction="#showHistorySection" styleClass="nav-button" text="Rental History" />
+            <Button maxWidth="1.7976931348623157E308" onAction="#showProfileSection" styleClass="nav-button" text="Profile" />
+            <Button maxWidth="1.7976931348623157E308" onAction="#handleRefreshCustomerData" styleClass="secondary-button" text="Refresh Data" />
+            <Button maxWidth="1.7976931348623157E308" onAction="#handleLogout" styleClass="danger-button" text="Logout" />
+        </VBox>
+    </left>
+    <center>
+        <ScrollPane fitToHeight="true" fitToWidth="true" styleClass="content-scroll">
+            <content>
+                <StackPane>
+                    <VBox fx:id="browseSection" spacing="16.0" styleClass="section-box">
+                        <Label styleClass="section-title" text="Browse Available Cars" />
+                        <VBox spacing="12.0" styleClass="section-card">
+                            <HBox styleClass="toolbar">
+                                <TextField fx:id="searchVehicleField" promptText="Search by brand, model, category, or plate" />
+                                <Button onAction="#handleSearchVehicles" styleClass="primary-button" text="Search" />
+                                <Button onAction="#handleClearVehicleSearch" styleClass="secondary-button" text="Clear" />
+                                <Button onAction="#handleUseSelectedVehicle" styleClass="secondary-button" text="Use Selected Car" />
+                            </HBox>
+                            <TableView fx:id="browseVehiclesTable" VBox.vgrow="ALWAYS">
+                                <columns>
+                                    <TableColumn fx:id="browseRegistrationColumn" prefWidth="120.0" text="Registration" />
+                                    <TableColumn fx:id="browseNameColumn" prefWidth="230.0" text="Vehicle" />
+                                    <TableColumn fx:id="browseCategoryColumn" prefWidth="130.0" text="Category" />
+                                    <TableColumn fx:id="browseTransmissionColumn" prefWidth="120.0" text="Transmission" />
+                                    <TableColumn fx:id="browsePricingColumn" prefWidth="160.0" text="Pricing Plan" />
+                                    <TableColumn fx:id="browseRateColumn" prefWidth="110.0" text="Daily Rate" />
+                                </columns>
+                            </TableView>
+                        </VBox>
+                    </VBox>
+
+                    <VBox fx:id="reserveSection" managed="false" spacing="16.0" styleClass="section-box" visible="false">
+                        <Label styleClass="section-title" text="Reserve Selected Car" />
+                        <VBox spacing="12.0" styleClass="section-card">
+                            <Label fx:id="selectedVehicleLabel" styleClass="summary-label" text="No vehicle selected" />
+                            <Label fx:id="selectedPlanLabel" styleClass="summary-label" text="Select a car from the browse list" />
+                            <GridPane hgap="10.0" vgap="10.0">
+                                <Label text="Pickup Date" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                                <DatePicker fx:id="pickupDatePicker" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+                                <Label text="Return Date" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                                <DatePicker fx:id="returnDatePicker" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                            </GridPane>
+                            <TextArea fx:id="reserveNotesArea" prefRowCount="4" promptText="Reservation notes or trip purpose" />
+                            <Button onAction="#handleReserveVehicle" styleClass="primary-button" text="Create Reservation" />
+                        </VBox>
+                    </VBox>
+
+                    <VBox fx:id="myReservationsSection" managed="false" spacing="16.0" styleClass="section-box" visible="false">
+                        <Label styleClass="section-title" text="My Reservations" />
+                        <VBox spacing="12.0" styleClass="section-card">
+                            <HBox styleClass="toolbar">
+                                <Button onAction="#handleCancelReservation" styleClass="secondary-button" text="Cancel Selected Reservation" />
+                            </HBox>
+                            <TableView fx:id="myReservationsTable" VBox.vgrow="ALWAYS">
+                                <columns>
+                                    <TableColumn fx:id="myReservationCodeColumn" prefWidth="120.0" text="Code" />
+                                    <TableColumn fx:id="myReservationVehicleColumn" prefWidth="240.0" text="Vehicle" />
+                                    <TableColumn fx:id="myReservationPickupColumn" prefWidth="110.0" text="Pickup" />
+                                    <TableColumn fx:id="myReservationReturnColumn" prefWidth="110.0" text="Return" />
+                                    <TableColumn fx:id="myReservationStatusColumn" prefWidth="120.0" text="Status" />
+                                    <TableColumn fx:id="myReservationPaymentColumn" prefWidth="120.0" text="Payment" />
+                                    <TableColumn fx:id="myReservationAmountColumn" prefWidth="110.0" text="Amount" />
+                                </columns>
+                            </TableView>
+                            <TextArea fx:id="myReservationDetailsArea" prefRowCount="5" promptText="Reservation details" />
+                        </VBox>
+                    </VBox>
+
+                    <VBox fx:id="paymentsSection" managed="false" spacing="16.0" styleClass="section-box" visible="false">
+                        <Label styleClass="section-title" text="Make Payment" />
+                        <VBox spacing="12.0" styleClass="section-card">
+                            <Label fx:id="paymentBankingLabel" styleClass="summary-label" text="Bank transfer details will appear here." wrapText="true" />
+                            <TextArea fx:id="paymentInstructionsArea" editable="false" focusTraversable="false" prefRowCount="5" wrapText="true" />
+                            <TableView fx:id="customerPaymentsTable" VBox.vgrow="ALWAYS">
+                                <columns>
+                                    <TableColumn fx:id="customerPaymentReservationColumn" prefWidth="130.0" text="Reservation" />
+                                    <TableColumn fx:id="customerPaymentAmountColumn" prefWidth="110.0" text="Amount" />
+                                    <TableColumn fx:id="customerPaymentMethodColumn" prefWidth="120.0" text="Method" />
+                                    <TableColumn fx:id="customerPaymentStatusColumn" prefWidth="110.0" text="Status" />
+                                    <TableColumn fx:id="customerPaymentReferenceColumn" prefWidth="220.0" text="Reference" />
+                                </columns>
+                            </TableView>
+                            <ComboBox fx:id="paymentMethodComboBox" />
+                            <TextField fx:id="paymentReferenceField" promptText="Transaction or receipt reference" />
+                            <TextArea fx:id="paymentRemarksArea" prefRowCount="3" promptText="Payment remarks for admin review (optional)" />
+                            <Button onAction="#handleSubmitPayment" styleClass="primary-button" text="Submit Payment" />
+                        </VBox>
+                    </VBox>
+
+                    <VBox fx:id="historySection" managed="false" spacing="16.0" styleClass="section-box" visible="false">
+                        <Label styleClass="section-title" text="Rental History" />
+                        <VBox spacing="12.0" styleClass="section-card">
+                            <TableView fx:id="historyTable" VBox.vgrow="ALWAYS">
+                                <columns>
+                                    <TableColumn fx:id="historyCodeColumn" prefWidth="120.0" text="Code" />
+                                    <TableColumn fx:id="historyVehicleColumn" prefWidth="240.0" text="Vehicle" />
+                                    <TableColumn fx:id="historyPickupColumn" prefWidth="110.0" text="Pickup" />
+                                    <TableColumn fx:id="historyReturnColumn" prefWidth="110.0" text="Return" />
+                                    <TableColumn fx:id="historyStatusColumn" prefWidth="120.0" text="Status" />
+                                    <TableColumn fx:id="historyAmountColumn" prefWidth="110.0" text="Amount" />
+                                </columns>
+                            </TableView>
+                        </VBox>
+                    </VBox>
+
+                    <VBox fx:id="profileSection" managed="false" spacing="16.0" styleClass="section-box" visible="false">
+                        <Label styleClass="section-title" text="Customer Profile" />
+                        <VBox spacing="12.0" styleClass="section-card">
+                            <GridPane hgap="10.0" vgap="10.0">
+                                <Label text="Full Name" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                                <TextField fx:id="profileFullNameField" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+                                <Label text="Email" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                                <TextField fx:id="profileEmailField" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                                <Label text="Phone" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+                                <TextField fx:id="profilePhoneField" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                                <Label text="License (Optional)" GridPane.columnIndex="0" GridPane.rowIndex="3" />
+                                <TextField fx:id="profileLicenseField" promptText="Can be added later" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+                                <Label text="Date of Birth" GridPane.columnIndex="0" GridPane.rowIndex="4" />
+                                <DatePicker fx:id="profileDobPicker" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+                                <Label text="Address" GridPane.columnIndex="0" GridPane.rowIndex="5" />
+                                <TextArea fx:id="profileAddressArea" prefRowCount="4" GridPane.columnIndex="1" GridPane.rowIndex="5" />
+                            </GridPane>
+                            <Button onAction="#handleUpdateProfile" styleClass="primary-button" text="Update Profile" />
+                        </VBox>
+                    </VBox>
+                </StackPane>
+            </content>
+        </ScrollPane>
+    </center>
+</BorderPane>

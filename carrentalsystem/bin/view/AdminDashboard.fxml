@@ -1,0 +1,370 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.SplitPane?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane prefHeight="860.0" prefWidth="1500.0" stylesheets="@styles.css" styleClass="app-shell"
+    xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1"
+    fx:controller="controller.AdminDashboardController">
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="18.0" styleClass="app-header">
+            <Label fx:id="companyNameLabel" styleClass="shell-title" text="Prime Drive Rentals" />
+            <Label fx:id="adminNameLabel" styleClass="shell-subtitle" text="Admin" />
+            <Region HBox.hgrow="ALWAYS" />
+            <Button onAction="#handleCloseApplication" styleClass="window-close-button" text="Close" />
+        </HBox>
+    </top>
+    <left>
+        <VBox prefWidth="220.0" styleClass="sidebar">
+            <Label styleClass="sidebar-title" text="Admin Navigation" />
+            <Button maxWidth="1.7976931348623157E308" onAction="#showUsersSection" styleClass="nav-button" text="Manage Users" />
+            <Button maxWidth="1.7976931348623157E308" onAction="#showStaffSection" styleClass="nav-button" text="Manage Staff" />
+            <Button maxWidth="1.7976931348623157E308" onAction="#showVehiclesSection" styleClass="nav-button" text="Manage Fleet" />
+            <Button maxWidth="1.7976931348623157E308" onAction="#showPricingSection" styleClass="nav-button" text="Set Pricing" />
+            <Button maxWidth="1.7976931348623157E308" onAction="#showReservationsSection" styleClass="nav-button" text="Reservations" />
+            <Button maxWidth="1.7976931348623157E308" onAction="#showBankingSection" styleClass="nav-button" text="Manage Banking" />
+            <Button maxWidth="1.7976931348623157E308" onAction="#showPaymentsSection" styleClass="nav-button" text="Verify Payments" />
+            <Button maxWidth="1.7976931348623157E308" onAction="#showReportsSection" styleClass="nav-button" text="Reports" />
+            <Button maxWidth="1.7976931348623157E308" onAction="#showSettingsSection" styleClass="nav-button" text="Settings" />
+            <Button maxWidth="1.7976931348623157E308" onAction="#handleLogout" styleClass="danger-button" text="Logout" />
+        </VBox>
+    </left>
+    <center>
+        <ScrollPane fitToHeight="true" fitToWidth="true" styleClass="content-scroll">
+            <content>
+                <StackPane>
+                    <VBox fx:id="usersSection" spacing="16.0" styleClass="section-box">
+                        <Label styleClass="section-title" text="Manage Users" />
+                        <SplitPane dividerPositions="0.62">
+                            <VBox spacing="10.0" styleClass="section-card">
+                                <Label styleClass="panel-title" text="All User Accounts" />
+                                <TableView fx:id="usersTable" VBox.vgrow="ALWAYS">
+                                    <columns>
+                                        <TableColumn fx:id="userIdColumn" prefWidth="70.0" text="ID" />
+                                        <TableColumn fx:id="userFullNameColumn" prefWidth="170.0" text="Full Name" />
+                                        <TableColumn fx:id="userUsernameColumn" prefWidth="130.0" text="Username" />
+                                        <TableColumn fx:id="userRoleColumn" prefWidth="100.0" text="Role" />
+                                        <TableColumn fx:id="userEmailColumn" prefWidth="190.0" text="Email" />
+                                        <TableColumn fx:id="userActiveColumn" prefWidth="90.0" text="Active" />
+                                    </columns>
+                                </TableView>
+                            </VBox>
+                            <VBox spacing="12.0" styleClass="section-card">
+                                <Label styleClass="panel-title" text="User Details" />
+                                <GridPane hgap="10.0" vgap="10.0">
+                                    <Label text="Full Name" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                                    <TextField fx:id="userFullNameField" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+                                    <Label text="Username" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                                    <TextField fx:id="userUsernameField" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                                    <Label text="Email" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+                                    <TextField fx:id="userEmailField" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                                    <Label text="Phone" GridPane.columnIndex="0" GridPane.rowIndex="3" />
+                                    <TextField fx:id="userPhoneField" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+                                    <Label text="Password" GridPane.columnIndex="0" GridPane.rowIndex="4" />
+                                    <PasswordField fx:id="userPasswordField" promptText="Leave blank to keep current" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+                                    <Label text="Role" GridPane.columnIndex="0" GridPane.rowIndex="5" />
+                                    <ComboBox fx:id="userRoleComboBox" GridPane.columnIndex="1" GridPane.rowIndex="5" />
+                                    <Label text="Admin Access" GridPane.columnIndex="0" GridPane.rowIndex="6" />
+                                    <TextField fx:id="userAccessLevelField" GridPane.columnIndex="1" GridPane.rowIndex="6" />
+                                    <Label text="License" GridPane.columnIndex="0" GridPane.rowIndex="7" />
+                                    <TextField fx:id="userLicenseField" GridPane.columnIndex="1" GridPane.rowIndex="7" />
+                                    <Label text="Date of Birth" GridPane.columnIndex="0" GridPane.rowIndex="8" />
+                                    <DatePicker fx:id="userDateOfBirthPicker" GridPane.columnIndex="1" GridPane.rowIndex="8" />
+                                    <Label text="Address" GridPane.columnIndex="0" GridPane.rowIndex="9" />
+                                    <TextArea fx:id="userAddressArea" prefRowCount="3" GridPane.columnIndex="1" GridPane.rowIndex="9" />
+                                </GridPane>
+                                <CheckBox fx:id="userActiveCheckBox" text="Active account" />
+                                <HBox styleClass="toolbar">
+                                    <Button onAction="#handleSaveUser" styleClass="primary-button" text="Save User" />
+                                    <Button onAction="#handleDeleteUser" styleClass="secondary-button" text="Delete" />
+                                    <Button onAction="#handleResetUserForm" styleClass="secondary-button" text="Reset" />
+                                </HBox>
+                            </VBox>
+                        </SplitPane>
+                    </VBox>
+
+                    <VBox fx:id="staffSection" managed="false" spacing="16.0" styleClass="section-box" visible="false">
+                        <Label styleClass="section-title" text="Manage Staff" />
+                        <SplitPane dividerPositions="0.62">
+                            <VBox spacing="10.0" styleClass="section-card">
+                                <Label styleClass="panel-title" text="Staff Directory" />
+                                <TableView fx:id="staffTable" VBox.vgrow="ALWAYS">
+                                    <columns>
+                                        <TableColumn fx:id="staffIdColumn" prefWidth="70.0" text="ID" />
+                                        <TableColumn fx:id="staffNameColumn" prefWidth="180.0" text="Name" />
+                                        <TableColumn fx:id="staffUsernameColumn" prefWidth="130.0" text="Username" />
+                                        <TableColumn fx:id="staffPositionColumn" prefWidth="140.0" text="Position" />
+                                        <TableColumn fx:id="staffPhoneColumn" prefWidth="140.0" text="Phone" />
+                                        <TableColumn fx:id="staffActiveColumn" prefWidth="80.0" text="Active" />
+                                    </columns>
+                                </TableView>
+                            </VBox>
+                            <VBox spacing="12.0" styleClass="section-card">
+                                <Label styleClass="panel-title" text="Staff Profile" />
+                                <GridPane hgap="10.0" vgap="10.0">
+                                    <Label text="Full Name" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                                    <TextField fx:id="staffFullNameField" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+                                    <Label text="Username" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                                    <TextField fx:id="staffUsernameField" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                                    <Label text="Email" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+                                    <TextField fx:id="staffEmailField" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                                    <Label text="Phone" GridPane.columnIndex="0" GridPane.rowIndex="3" />
+                                    <TextField fx:id="staffPhoneField" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+                                    <Label text="Password" GridPane.columnIndex="0" GridPane.rowIndex="4" />
+                                    <PasswordField fx:id="staffPasswordField" promptText="Leave blank to keep current" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+                                    <Label text="Position" GridPane.columnIndex="0" GridPane.rowIndex="5" />
+                                    <TextField fx:id="staffPositionField" GridPane.columnIndex="1" GridPane.rowIndex="5" />
+                                    <Label text="Hire Date" GridPane.columnIndex="0" GridPane.rowIndex="6" />
+                                    <DatePicker fx:id="staffHireDatePicker" GridPane.columnIndex="1" GridPane.rowIndex="6" />
+                                    <Label text="Notes" GridPane.columnIndex="0" GridPane.rowIndex="7" />
+                                    <TextArea fx:id="staffNotesArea" prefRowCount="4" GridPane.columnIndex="1" GridPane.rowIndex="7" />
+                                </GridPane>
+                                <CheckBox fx:id="staffActiveCheckBox" text="Active staff account" />
+                                <HBox styleClass="toolbar">
+                                    <Button onAction="#handleSaveStaff" styleClass="primary-button" text="Save Staff" />
+                                    <Button onAction="#handleDeleteStaff" styleClass="secondary-button" text="Delete" />
+                                    <Button onAction="#handleResetStaffForm" styleClass="secondary-button" text="Reset" />
+                                </HBox>
+                            </VBox>
+                        </SplitPane>
+                    </VBox>
+
+                    <VBox fx:id="vehiclesSection" managed="false" spacing="16.0" styleClass="section-box" visible="false">
+                        <Label styleClass="section-title" text="Manage Fleet" />
+                        <SplitPane dividerPositions="0.64">
+                            <VBox spacing="10.0" styleClass="section-card">
+                                <Label styleClass="panel-title" text="Fleet Inventory" />
+                                <TableView fx:id="vehiclesTable" VBox.vgrow="ALWAYS">
+                                    <columns>
+                                        <TableColumn fx:id="vehicleIdColumn" prefWidth="60.0" text="ID" />
+                                        <TableColumn fx:id="vehicleRegistrationColumn" prefWidth="120.0" text="Registration" />
+                                        <TableColumn fx:id="vehicleNameColumn" prefWidth="180.0" text="Vehicle" />
+                                        <TableColumn fx:id="vehicleCategoryColumn" prefWidth="120.0" text="Category" />
+                                        <TableColumn fx:id="vehiclePricingColumn" prefWidth="140.0" text="Plan" />
+                                        <TableColumn fx:id="vehicleAvailabilityColumn" prefWidth="120.0" text="Availability" />
+                                        <TableColumn fx:id="vehicleRateColumn" prefWidth="90.0" text="Daily Rate" />
+                                    </columns>
+                                </TableView>
+                            </VBox>
+                            <VBox spacing="12.0" styleClass="section-card">
+                                <Label styleClass="panel-title" text="Vehicle Details" />
+                                <GridPane hgap="10.0" vgap="10.0">
+                                    <Label text="Registration" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                                    <TextField fx:id="vehicleRegistrationField" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+                                    <Label text="Brand" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                                    <TextField fx:id="vehicleBrandField" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                                    <Label text="Model" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+                                    <TextField fx:id="vehicleModelField" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                                    <Label text="Category" GridPane.columnIndex="0" GridPane.rowIndex="3" />
+                                    <TextField fx:id="vehicleCategoryField" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+                                    <Label text="Year" GridPane.columnIndex="0" GridPane.rowIndex="4" />
+                                    <TextField fx:id="vehicleYearField" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+                                    <Label text="Transmission" GridPane.columnIndex="0" GridPane.rowIndex="5" />
+                                    <ComboBox fx:id="vehicleTransmissionComboBox" GridPane.columnIndex="1" GridPane.rowIndex="5" />
+                                    <Label text="Fuel" GridPane.columnIndex="0" GridPane.rowIndex="6" />
+                                    <TextField fx:id="vehicleFuelField" GridPane.columnIndex="1" GridPane.rowIndex="6" />
+                                    <Label text="Seats" GridPane.columnIndex="0" GridPane.rowIndex="7" />
+                                    <TextField fx:id="vehicleCapacityField" GridPane.columnIndex="1" GridPane.rowIndex="7" />
+                                    <Label text="Mileage" GridPane.columnIndex="0" GridPane.rowIndex="8" />
+                                    <TextField fx:id="vehicleMileageField" GridPane.columnIndex="1" GridPane.rowIndex="8" />
+                                    <Label text="Color" GridPane.columnIndex="0" GridPane.rowIndex="9" />
+                                    <TextField fx:id="vehicleColorField" GridPane.columnIndex="1" GridPane.rowIndex="9" />
+                                    <Label text="Availability" GridPane.columnIndex="0" GridPane.rowIndex="10" />
+                                    <ComboBox fx:id="vehicleAvailabilityComboBox" GridPane.columnIndex="1" GridPane.rowIndex="10" />
+                                    <Label text="Condition" GridPane.columnIndex="0" GridPane.rowIndex="11" />
+                                    <TextField fx:id="vehicleConditionField" GridPane.columnIndex="1" GridPane.rowIndex="11" />
+                                    <Label text="Pricing Plan" GridPane.columnIndex="0" GridPane.rowIndex="12" />
+                                    <ComboBox fx:id="vehiclePricingPlanComboBox" GridPane.columnIndex="1" GridPane.rowIndex="12" />
+                                </GridPane>
+                                <CheckBox fx:id="vehicleActiveCheckBox" text="Active vehicle" />
+                                <HBox styleClass="toolbar">
+                                    <Button onAction="#handleSaveVehicle" styleClass="primary-button" text="Save Vehicle" />
+                                    <Button onAction="#handleDeleteVehicle" styleClass="secondary-button" text="Delete" />
+                                    <Button onAction="#handleResetVehicleForm" styleClass="secondary-button" text="Reset" />
+                                </HBox>
+                            </VBox>
+                        </SplitPane>
+                    </VBox>
+
+                    <VBox fx:id="pricingSection" managed="false" spacing="16.0" styleClass="section-box" visible="false">
+                        <Label styleClass="section-title" text="Set Pricing" />
+                        <SplitPane dividerPositions="0.60">
+                            <VBox spacing="10.0" styleClass="section-card">
+                                <Label styleClass="panel-title" text="Pricing Catalog" />
+                                <TableView fx:id="pricingTable" VBox.vgrow="ALWAYS">
+                                    <columns>
+                                        <TableColumn fx:id="pricingIdColumn" prefWidth="70.0" text="ID" />
+                                        <TableColumn fx:id="pricingNameColumn" prefWidth="180.0" text="Plan Name" />
+                                        <TableColumn fx:id="pricingDailyRateColumn" prefWidth="110.0" text="Daily Rate" />
+                                        <TableColumn fx:id="pricingDepositColumn" prefWidth="130.0" text="Deposit" />
+                                        <TableColumn fx:id="pricingActiveColumn" prefWidth="90.0" text="Active" />
+                                    </columns>
+                                </TableView>
+                            </VBox>
+                            <VBox spacing="12.0" styleClass="section-card">
+                                <Label styleClass="panel-title" text="Pricing Details" />
+                                <GridPane hgap="10.0" vgap="10.0">
+                                    <Label text="Plan Name" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                                    <TextField fx:id="pricingNameField" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+                                    <Label text="Daily Rate" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                                    <TextField fx:id="pricingDailyRateField" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                                    <Label text="Weekly Discount %" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+                                    <TextField fx:id="pricingWeeklyDiscountField" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                                    <Label text="Monthly Discount %" GridPane.columnIndex="0" GridPane.rowIndex="3" />
+                                    <TextField fx:id="pricingMonthlyDiscountField" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+                                    <Label text="Deposit" GridPane.columnIndex="0" GridPane.rowIndex="4" />
+                                    <TextField fx:id="pricingDepositField" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+                                    <Label text="Late Fee / Day" GridPane.columnIndex="0" GridPane.rowIndex="5" />
+                                    <TextField fx:id="pricingLateFeeField" GridPane.columnIndex="1" GridPane.rowIndex="5" />
+                                    <Label text="Description" GridPane.columnIndex="0" GridPane.rowIndex="6" />
+                                    <TextArea fx:id="pricingDescriptionArea" prefRowCount="4" GridPane.columnIndex="1" GridPane.rowIndex="6" />
+                                </GridPane>
+                                <CheckBox fx:id="pricingActiveCheckBox" text="Plan is active" />
+                                <HBox styleClass="toolbar">
+                                    <Button onAction="#handleSavePricingPlan" styleClass="primary-button" text="Save Plan" />
+                                    <Button onAction="#handleDeletePricingPlan" styleClass="secondary-button" text="Delete" />
+                                    <Button onAction="#handleResetPricingForm" styleClass="secondary-button" text="Reset" />
+                                </HBox>
+                            </VBox>
+                        </SplitPane>
+                    </VBox>
+
+                    <VBox fx:id="reservationsSection" managed="false" spacing="16.0" styleClass="section-box" visible="false">
+                        <Label styleClass="section-title" text="Reservations Overview" />
+                        <VBox spacing="12.0" styleClass="section-card">
+                            <HBox styleClass="toolbar">
+                                <Button onAction="#handleConfirmReservation" styleClass="primary-button" text="Confirm Reservation" />
+                                <Button onAction="#handleCancelReservation" styleClass="secondary-button" text="Cancel Reservation" />
+                                <Button onAction="#handleRefreshReservations" styleClass="secondary-button" text="Refresh" />
+                            </HBox>
+                            <TableView fx:id="reservationsTable" VBox.vgrow="ALWAYS">
+                                <columns>
+                                    <TableColumn fx:id="reservationCodeColumn" prefWidth="120.0" text="Code" />
+                                    <TableColumn fx:id="reservationCustomerColumn" prefWidth="160.0" text="Customer" />
+                                    <TableColumn fx:id="reservationVehicleColumn" prefWidth="220.0" text="Vehicle" />
+                                    <TableColumn fx:id="reservationPickupColumn" prefWidth="110.0" text="Pickup" />
+                                    <TableColumn fx:id="reservationReturnColumn" prefWidth="110.0" text="Return" />
+                                    <TableColumn fx:id="reservationStatusColumn" prefWidth="110.0" text="Status" />
+                                    <TableColumn fx:id="reservationPaymentStatusColumn" prefWidth="120.0" text="Payment" />
+                                    <TableColumn fx:id="reservationAmountColumn" prefWidth="110.0" text="Amount" />
+                                </columns>
+                            </TableView>
+                            <Label fx:id="reservationSummaryLabel" styleClass="summary-label" text="Select a reservation to review." />
+                            <TextArea fx:id="reservationNotesArea" prefRowCount="4" promptText="Reservation notes" />
+                        </VBox>
+                    </VBox>
+
+                    <VBox fx:id="bankingSection" managed="false" spacing="16.0" styleClass="section-box" visible="false">
+                        <Label styleClass="section-title" text="Manage Banking" />
+                        <VBox spacing="12.0" styleClass="section-card">
+                            <Label styleClass="summary-label" text="Save the bank account details and transfer instructions customers should use when making a payment." wrapText="true" />
+                            <GridPane hgap="10.0" vgap="10.0">
+                                <Label text="Bank Name" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                                <TextField fx:id="bankNameField" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+                                <Label text="Account Holder" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                                <TextField fx:id="bankAccountNameField" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                                <Label text="Account Number" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+                                <TextField fx:id="bankAccountNumberField" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                                <Label text="Branch" GridPane.columnIndex="0" GridPane.rowIndex="3" />
+                                <TextField fx:id="bankBranchField" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+                                <Label text="SWIFT Code" GridPane.columnIndex="0" GridPane.rowIndex="4" />
+                                <TextField fx:id="bankSwiftCodeField" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+                                <Label text="Customer Instructions" GridPane.columnIndex="0" GridPane.rowIndex="5" />
+                                <TextArea fx:id="bankPaymentInstructionsArea" prefRowCount="5" promptText="Example: use the reservation code as your transfer reference." wrapText="true" GridPane.columnIndex="1" GridPane.rowIndex="5" />
+                            </GridPane>
+                            <HBox styleClass="toolbar">
+                                <Button onAction="#handleSaveBanking" styleClass="primary-button" text="Save Banking Details" />
+                                <Button onAction="#handleResetBanking" styleClass="secondary-button" text="Reset" />
+                            </HBox>
+                        </VBox>
+                    </VBox>
+
+                    <VBox fx:id="paymentsSection" managed="false" spacing="16.0" styleClass="section-box" visible="false">
+                        <Label styleClass="section-title" text="Payment Verification" />
+                        <VBox spacing="12.0" styleClass="section-card">
+                            <HBox styleClass="toolbar">
+                                <Button onAction="#handleMarkPaymentCompleted" styleClass="primary-button" text="Mark Completed" />
+                                <Button onAction="#handleMarkPaymentFailed" styleClass="secondary-button" text="Mark Failed" />
+                                <Button onAction="#handleRefreshPayments" styleClass="secondary-button" text="Refresh" />
+                            </HBox>
+                            <TableView fx:id="paymentsTable" VBox.vgrow="ALWAYS">
+                                <columns>
+                                    <TableColumn fx:id="paymentIdColumn" prefWidth="70.0" text="ID" />
+                                    <TableColumn fx:id="paymentReservationColumn" prefWidth="120.0" text="Reservation" />
+                                    <TableColumn fx:id="paymentCustomerColumn" prefWidth="160.0" text="Customer" />
+                                    <TableColumn fx:id="paymentAmountColumn" prefWidth="110.0" text="Amount" />
+                                    <TableColumn fx:id="paymentMethodColumn" prefWidth="110.0" text="Method" />
+                                    <TableColumn fx:id="paymentStatusColumn" prefWidth="110.0" text="Status" />
+                                    <TableColumn fx:id="paymentReferenceColumn" prefWidth="220.0" text="Reference" />
+                                </columns>
+                            </TableView>
+                            <Label fx:id="paymentSummaryLabel" styleClass="summary-label" text="Select a payment to review." />
+                            <TextArea fx:id="paymentRemarksArea" prefRowCount="4" promptText="Admin remarks" />
+                        </VBox>
+                    </VBox>
+
+                    <VBox fx:id="reportsSection" managed="false" spacing="16.0" styleClass="section-box" visible="false">
+                        <Label styleClass="section-title" text="Reports" />
+                        <VBox spacing="12.0" styleClass="section-card">
+                            <HBox styleClass="toolbar">
+                                <DatePicker fx:id="reportDatePicker" />
+                                <Button onAction="#handleGenerateDailyReport" styleClass="primary-button" text="Generate Daily Report" />
+                                <Button onAction="#handleGenerateMonthlyReport" styleClass="secondary-button" text="Generate Monthly Report" />
+                            </HBox>
+                            <Label fx:id="dailyReportSummaryLabel" styleClass="summary-label" text="Daily report summary will appear here." />
+                            <Label fx:id="monthlyReportSummaryLabel" styleClass="summary-label" text="Monthly report summary will appear here." />
+                        </VBox>
+                    </VBox>
+
+                    <VBox fx:id="settingsSection" managed="false" spacing="16.0" styleClass="section-box" visible="false">
+                        <Label styleClass="section-title" text="System Settings" />
+                        <SplitPane dividerPositions="0.60">
+                            <VBox spacing="10.0" styleClass="section-card">
+                                <Label styleClass="panel-title" text="Saved Settings" />
+                                <TableView fx:id="settingsTable" VBox.vgrow="ALWAYS">
+                                    <columns>
+                                        <TableColumn fx:id="settingKeyColumn" prefWidth="170.0" text="Key" />
+                                        <TableColumn fx:id="settingValueColumn" prefWidth="170.0" text="Value" />
+                                        <TableColumn fx:id="settingDescriptionColumn" prefWidth="240.0" text="Description" />
+                                    </columns>
+                                </TableView>
+                            </VBox>
+                            <VBox spacing="12.0" styleClass="section-card">
+                                <Label styleClass="panel-title" text="Edit Setting" />
+                                <GridPane hgap="10.0" vgap="10.0">
+                                    <Label text="Setting Key" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                                    <TextField fx:id="settingKeyField" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+                                    <Label text="Setting Value" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                                    <TextField fx:id="settingValueField" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                                    <Label text="Description" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+                                    <TextArea fx:id="settingDescriptionArea" prefRowCount="5" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                                </GridPane>
+                                <HBox styleClass="toolbar">
+                                    <Button onAction="#handleSaveSetting" styleClass="primary-button" text="Save Setting" />
+                                    <Button onAction="#handleResetSettingForm" styleClass="secondary-button" text="Reset" />
+                                </HBox>
+                            </VBox>
+                        </SplitPane>
+                    </VBox>
+                </StackPane>
+            </content>
+        </ScrollPane>
+    </center>
+</BorderPane>

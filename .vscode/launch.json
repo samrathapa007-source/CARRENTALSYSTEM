@@ -1,0 +1,16 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "type": "java",
+            "name": "Launch Car Rental System",
+            "request": "launch",
+            "mainClass": "application.Main",
+            "vmArgs": "-DcarRental.db.user=root -DcarRental.db.password=Nisch@l!pcps5555 --enable-native-access=javafx.graphics --module-path \"C:/javafx-sdk-25.0.2/lib\" --add-modules javafx.controls,javafx.fxml",
+            "classPaths": [
+                "$Runtime",
+                "${workspaceFolder}/carrentalsystem/lib/mysql-connector-j-9.6.0.jar"
+            ]
+        }
+    ]
+}

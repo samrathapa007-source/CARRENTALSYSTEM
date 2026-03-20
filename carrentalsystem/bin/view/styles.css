@@ -1,0 +1,270 @@
+.root {
+    -fx-font-family: "Segoe UI";
+    -fx-base: #f4f5f7;
+}
+
+.auth-root {
+    -fx-background-color: linear-gradient(to right, #f0f5ff 0%, #ffffff 100%);
+}
+
+.simple-login-shell {
+    -fx-alignment: center;
+}
+
+.simple-login-card {
+    -fx-background-color: white;
+    -fx-background-radius: 22;
+    -fx-border-color: #dce4eb;
+    -fx-border-radius: 22;
+    -fx-padding: 28;
+    -fx-effect: dropshadow(gaussian, rgba(18, 35, 63, 0.12), 30, 0.18, 0, 14);
+}
+
+.simple-login-topbar {
+    -fx-padding: 0 0 4 0;
+}
+
+.simple-login-eyebrow {
+    -fx-text-fill: #274c77;
+}
+
+.simple-login-subtitle {
+    -fx-text-fill: #5b6877;
+    -fx-font-size: 14px;
+}
+
+.simple-login-footer {
+    -fx-padding: 4 0 0 0;
+}
+
+.auth-brand {
+    -fx-background-color: linear-gradient(to bottom right, #16324f 0%, #274c77 100%);
+    -fx-text-fill: white;
+}
+
+.auth-brand .label {
+    -fx-text-fill: white;
+}
+
+.auth-panel {
+    -fx-background-color: white;
+    -fx-spacing: 16;
+}
+
+.hero-eyebrow {
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #b9d7f2;
+}
+
+.hero-title {
+    -fx-font-size: 30px;
+    -fx-font-weight: bold;
+}
+
+.hero-text {
+    -fx-font-size: 15px;
+    -fx-line-spacing: 4px;
+}
+
+.hero-card {
+    -fx-background-color: rgba(255, 255, 255, 0.14);
+    -fx-background-radius: 14;
+    -fx-padding: 18;
+}
+
+.card-title {
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+}
+
+.form-title {
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #16324f;
+}
+
+.status-pill {
+    -fx-background-color: #edf4ff;
+    -fx-background-radius: 999;
+    -fx-padding: 8 12 8 12;
+    -fx-text-fill: #204064;
+    -fx-font-weight: bold;
+}
+
+.primary-button {
+    -fx-background-color: #f05d23;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-background-radius: 10;
+    -fx-padding: 12 18 12 18;
+}
+
+.secondary-button {
+    -fx-background-color: #dce4eb;
+    -fx-text-fill: #16324f;
+    -fx-font-weight: bold;
+    -fx-background-radius: 10;
+    -fx-padding: 12 18 12 18;
+}
+
+.text-button {
+    -fx-background-color: transparent;
+    -fx-text-fill: #f05d23;
+    -fx-font-weight: bold;
+}
+
+.app-shell {
+    -fx-background-color: #eef1f5;
+}
+
+.app-header {
+    -fx-background-color: linear-gradient(to right, #16324f 0%, #274c77 100%);
+    -fx-padding: 18 22 18 22;
+}
+
+.app-header .label {
+    -fx-text-fill: white;
+}
+
+.shell-title {
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+}
+
+.shell-subtitle {
+    -fx-font-size: 14px;
+    -fx-text-fill: #d6e3f0;
+}
+
+.sidebar {
+    -fx-background-color: #ffffff;
+    -fx-padding: 16;
+    -fx-spacing: 10;
+    -fx-border-color: #dde4eb;
+    -fx-border-width: 0 1 0 0;
+}
+
+.sidebar-title {
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #556270;
+}
+
+.nav-button {
+    -fx-background-color: #edf1f6;
+    -fx-text-fill: #16324f;
+    -fx-font-weight: bold;
+    -fx-background-radius: 12;
+    -fx-padding: 12 14 12 14;
+    -fx-alignment: CENTER_LEFT;
+}
+
+.nav-button:hover {
+    -fx-background-color: #d8e4f0;
+}
+
+.danger-button {
+    -fx-background-color: #b3261e;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-background-radius: 10;
+    -fx-padding: 12 16 12 16;
+}
+
+.window-close-button {
+    -fx-background-color: #ffffff;
+    -fx-text-fill: #b3261e;
+    -fx-font-weight: bold;
+    -fx-background-radius: 10;
+    -fx-padding: 10 16 10 16;
+    -fx-border-color: #f4b0aa;
+    -fx-border-radius: 10;
+}
+
+.window-close-button:hover {
+    -fx-background-color: #fde8e6;
+}
+
+.content-scroll {
+    -fx-background-color: transparent;
+    -fx-fit-to-width: true;
+}
+
+.content-scroll > .viewport {
+    -fx-background-color: transparent;
+}
+
+.section-box {
+    -fx-background-color: transparent;
+    -fx-spacing: 16;
+    -fx-padding: 20;
+}
+
+.section-title {
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #16324f;
+}
+
+.section-card {
+    -fx-background-color: white;
+    -fx-background-radius: 14;
+    -fx-padding: 18;
+    -fx-spacing: 14;
+    -fx-border-color: #dce4eb;
+    -fx-border-radius: 14;
+}
+
+.toolbar {
+    -fx-spacing: 10;
+}
+
+.panel-title {
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #16324f;
+}
+
+.summary-label {
+    -fx-background-color: #f5f9fc;
+    -fx-background-radius: 10;
+    -fx-padding: 12;
+    -fx-border-color: #dce4eb;
+    -fx-border-radius: 10;
+}
+
+.table-view {
+    -fx-background-radius: 12;
+    -fx-border-radius: 12;
+}
+
+.table-view .column-header-background {
+    -fx-background-color: #dfe9f2;
+}
+
+.table-view .column-header,
+.table-view .filler {
+    -fx-size: 36;
+}
+
+.table-view .column-header .label {
+    -fx-font-weight: bold;
+    -fx-text-fill: #16324f;
+}
+
+.text-field,
+.password-field,
+.text-area,
+.combo-box,
+.date-picker {
+    -fx-background-color: #ffffff;
+    -fx-background-radius: 10;
+    -fx-border-color: #d5dde6;
+    -fx-border-radius: 10;
+    -fx-padding: 8 10 8 10;
+}
+
+.text-area {
+    -fx-padding: 6;
+}

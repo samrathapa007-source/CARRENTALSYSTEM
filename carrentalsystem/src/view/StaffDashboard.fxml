@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane prefHeight="840.0" prefWidth="1450.0" stylesheets="@styles.css" styleClass="app-shell"
+    xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1"
+    fx:controller="controller.StaffDashboardController">
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="18.0" styleClass="app-header">
+            <Label styleClass="shell-title" text="Prime Drive Rentals - Staff Dashboard" />
+            <Label fx:id="staffNameLabel" styleClass="shell-subtitle" text="Staff" />
+            <Region HBox.hgrow="ALWAYS" />
+            <Button onAction="#handleCloseApplication" styleClass="window-close-button" text="Close" />
+        </HBox>
+    </top>
+    <left>
+        <VBox prefWidth="220.0" styleClass="sidebar">
+            <Label styleClass="sidebar-title" text="Staff Actions" />
+            <Button maxWidth="1.7976931348623157E308" onAction="#showDocumentsSection" styleClass="nav-button" text="Verify Documents" />
+            <Button maxWidth="1.7976931348623157E308" onAction="#showCheckoutSection" styleClass="nav-button" text="Vehicle Check-Out" />
+            <Button maxWidth="1.7976931348623157E308" onAction="#showCheckinSection" styleClass="nav-button" text="Vehicle Check-In" />
+            <Button maxWidth="1.7976931348623157E308" onAction="#showInspectionSection" styleClass="nav-button" text="Inspect Vehicles" />
+            <Button maxWidth="1.7976931348623157E308" onAction="#handleRefreshStaffData" styleClass="secondary-button" text="Refresh Data" />
+            <Button maxWidth="1.7976931348623157E308" onAction="#handleLogout" styleClass="danger-button" text="Logout" />
+        </VBox>
+    </left>
+    <center>
+        <ScrollPane fitToHeight="true" fitToWidth="true" styleClass="content-scroll">
+            <content>
+                <StackPane>
+                    <VBox fx:id="documentsSection" spacing="16.0" styleClass="section-box">
+                        <Label styleClass="section-title" text="Verify Customer Documents" />
+                        <VBox spacing="12.0" styleClass="section-card">
+                            <TableView fx:id="documentsTable" VBox.vgrow="ALWAYS">
+                                <columns>
+                                    <TableColumn fx:id="documentsCodeColumn" prefWidth="120.0" text="Code" />
+                                    <TableColumn fx:id="documentsCustomerColumn" prefWidth="180.0" text="Customer" />
+                                    <TableColumn fx:id="documentsVehicleColumn" prefWidth="230.0" text="Vehicle" />
+                                    <TableColumn fx:id="documentsPickupColumn" prefWidth="110.0" text="Pickup" />
+                                    <TableColumn fx:id="documentsStatusColumn" prefWidth="120.0" text="Status" />
+                                </columns>
+                            </TableView>
+                            <TextArea fx:id="documentsNotesArea" prefRowCount="4" promptText="Document verification notes" />
+                            <Button onAction="#handleVerifyDocuments" styleClass="primary-button" text="Mark Documents Verified" />
+                        </VBox>
+                    </VBox>
+
+                    <VBox fx:id="checkoutSection" managed="false" spacing="16.0" styleClass="section-box" visible="false">
+                        <Label styleClass="section-title" text="Vehicle Check-Out" />
+                        <VBox spacing="12.0" styleClass="section-card">
+                            <TableView fx:id="checkoutTable" VBox.vgrow="ALWAYS">
+                                <columns>
+                                    <TableColumn fx:id="checkoutCodeColumn" prefWidth="120.0" text="Code" />
+                                    <TableColumn fx:id="checkoutCustomerColumn" prefWidth="180.0" text="Customer" />
+                                    <TableColumn fx:id="checkoutVehicleColumn" prefWidth="240.0" text="Vehicle" />
+                                    <TableColumn fx:id="checkoutPickupColumn" prefWidth="110.0" text="Pickup" />
+                                    <TableColumn fx:id="checkoutReturnColumn" prefWidth="110.0" text="Return" />
+                                    <TableColumn fx:id="checkoutPaymentColumn" prefWidth="130.0" text="Payment" />
+                                </columns>
+                            </TableView>
+                            <TextField fx:id="checkoutConditionField" promptText="Vehicle condition at pickup" />
+                            <TextArea fx:id="checkoutNotesArea" prefRowCount="4" promptText="Check-out notes" />
+                            <Button onAction="#handleCheckOutVehicle" styleClass="primary-button" text="Check Out Vehicle" />
+                        </VBox>
+                    </VBox>
+
+                    <VBox fx:id="checkinSection" managed="false" spacing="16.0" styleClass="section-box" visible="false">
+                        <Label styleClass="section-title" text="Vehicle Check-In" />
+                        <VBox spacing="12.0" styleClass="section-card">
+                            <TableView fx:id="checkinTable" VBox.vgrow="ALWAYS">
+                                <columns>
+                                    <TableColumn fx:id="checkinCodeColumn" prefWidth="120.0" text="Code" />
+                                    <TableColumn fx:id="checkinCustomerColumn" prefWidth="180.0" text="Customer" />
+                                    <TableColumn fx:id="checkinVehicleColumn" prefWidth="240.0" text="Vehicle" />
+                                    <TableColumn fx:id="checkinPickupColumn" prefWidth="110.0" text="Pickup" />
+                                    <TableColumn fx:id="checkinReturnColumn" prefWidth="110.0" text="Return" />
+                                    <TableColumn fx:id="checkinStatusColumn" prefWidth="120.0" text="Status" />
+                                </columns>
+                            </TableView>
+                            <TextField fx:id="checkinConditionField" promptText="Vehicle condition on return" />
+                            <TextArea fx:id="checkinNotesArea" prefRowCount="4" promptText="Check-in notes" />
+                            <Button onAction="#handleCheckInVehicle" styleClass="primary-button" text="Check In Vehicle" />
+                        </VBox>
+                    </VBox>
+
+                    <VBox fx:id="inspectionSection" managed="false" spacing="16.0" styleClass="section-box" visible="false">
+                        <Label styleClass="section-title" text="Vehicle Inspection & Status" />
+                        <VBox spacing="12.0" styleClass="section-card">
+                            <TableView fx:id="inspectionTable" VBox.vgrow="ALWAYS">
+                                <columns>
+                                    <TableColumn fx:id="inspectionRegistrationColumn" prefWidth="130.0" text="Registration" />
+                                    <TableColumn fx:id="inspectionNameColumn" prefWidth="250.0" text="Vehicle" />
+                                    <TableColumn fx:id="inspectionAvailabilityColumn" prefWidth="140.0" text="Availability" />
+                                    <TableColumn fx:id="inspectionConditionColumn" prefWidth="250.0" text="Condition" />
+                                </columns>
+                            </TableView>
+                            <ComboBox fx:id="inspectionStatusComboBox" />
+                            <TextField fx:id="inspectionConditionField" promptText="Updated condition / inspection notes" />
+                            <Button onAction="#handleUpdateInspection" styleClass="primary-button" text="Update Vehicle Status" />
+                        </VBox>
+                    </VBox>
+                </StackPane>
+            </content>
+        </ScrollPane>
+    </center>
+</BorderPane>

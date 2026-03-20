@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane prefHeight="760.0" prefWidth="1220.0" stylesheets="@styles.css" styleClass="auth-root"
+    xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1"
+    fx:controller="controller.LoginController">
+    <center>
+        <VBox alignment="CENTER" spacing="20.0" styleClass="simple-login-shell">
+            <padding>
+                <Insets bottom="32.0" left="48.0" right="48.0" top="32.0" />
+            </padding>
+            <VBox maxWidth="420.0" prefWidth="420.0" spacing="18.0" styleClass="simple-login-card">
+                <HBox alignment="CENTER_RIGHT" styleClass="simple-login-topbar">
+                    <Region HBox.hgrow="ALWAYS" />
+                    <Button onAction="#handleCloseApplication" styleClass="window-close-button" text="Close" />
+                </HBox>
+                <Label styleClass="hero-eyebrow simple-login-eyebrow" text="Prime Drive Rentals" />
+                <Label styleClass="form-title" text="Sign In" />
+                <Label styleClass="simple-login-subtitle" text="Enter your username and password to continue." wrapText="true" />
+                <VBox spacing="8.0">
+                    <Label text="Username" />
+                    <TextField fx:id="usernameField" promptText="Enter your username" />
+                </VBox>
+                <VBox spacing="8.0">
+                    <Label text="Password" />
+                    <PasswordField fx:id="passwordField" promptText="Enter your password" />
+                </VBox>
+                <Button maxWidth="1.7976931348623157E308" onAction="#handleLogin" styleClass="primary-button" text="Login" />
+                <HBox alignment="CENTER" spacing="8.0" styleClass="simple-login-footer">
+                    <Label text="New customer?" />
+                    <Button onAction="#openRegisterView" styleClass="text-button" text="Create account" />
+                </HBox>
+            </VBox>
+        </VBox>
+    </center>
+</BorderPane>
